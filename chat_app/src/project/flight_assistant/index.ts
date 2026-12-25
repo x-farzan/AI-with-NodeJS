@@ -9,7 +9,7 @@ type ChatMessage = {
 };
 
 const client = new OpenAI();
-const model = "gpt-5-nano-2025-08-07";
+const model = "gpt-6-luna";
 
 // STEP 1: Actual JavaScript function
 function getFlightsBetween(origin: string, destination: string) {
