@@ -6,13 +6,13 @@ const openAI = new OpenAI();
 const model = "text-embedding-3-small";
 
 // Type
-type DataWithEmbeddings = {
+export type DataWithEmbeddings = {
   input: string;
   embedding: number[];
 };
 
 // File Ops
-function loadJsonData<T>(fileName: string): T {
+export function loadJsonData<T>(fileName: string): T {
   const path = join(__dirname, fileName);
   const rawData = readFileSync(path, "utf8");
   return JSON.parse(rawData.toString());
@@ -27,7 +27,7 @@ function saveJsonData<T>(fileName: string, data: T): void {
 }
 
 // generate embeddings
-async function generateEmbedding(input: string | string[]) {
+export async function generateEmbedding(input: string | string[]) {
   const modelResp = await openAI.embeddings.create({
     input,
     model,
