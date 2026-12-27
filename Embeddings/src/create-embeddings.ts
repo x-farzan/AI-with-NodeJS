@@ -33,13 +33,13 @@ export async function generateEmbedding(input: string | string[]) {
     model,
   });
 
-  console.log(modelResp?.data[0]?.embedding);
+  // console.log(modelResp?.data[0]?.embedding);
   return modelResp;
 }
 
 // Main
 async function main() {
-  const data = loadJsonData<string[]>("data.json");
+  const data = loadJsonData<string[]>("data2.json");
   const embeddings = await generateEmbedding(data);
   const dataWithEmbeddings: DataWithEmbeddings[] = [];
   for (let i = 0; i < data.length; i++) {
@@ -49,7 +49,7 @@ async function main() {
     });
   }
   saveJsonData<DataWithEmbeddings[]>(
-    "data_with_embeddings.json",
+    "data_with_embeddings2.json",
     dataWithEmbeddings,
   );
 }

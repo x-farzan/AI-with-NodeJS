@@ -1,5 +1,6 @@
-import { DataWithEmbeddings, generateEmbedding, loadJsonData } from ".";
+import { DataWithEmbeddings, generateEmbedding, loadJsonData } from "./create-embeddings";
 
+//        ### Similarity Functions ###
 // Formula: A.B = A1B1 + A2B2 + ... + AnBn
 async function dotProduct(a: number[], b: number[]): Promise<number> {
   return a.map((value, index) => value * b[index]).reduce((a, b) => a + b, 0);
@@ -13,6 +14,7 @@ async function cosineSimilarity(a: number[], b: number[]): Promise<number> {
   return dotProd / (magnitudeA * magnitudeB);
 }
 
+//        ### Main Function ###
 // inp: string => similarity string. If animal passed, it will see to which data (dog, cat, fly, spider) it is close to.
 async function main(inp: string) {
   const similarities: {
@@ -23,7 +25,7 @@ async function main(inp: string) {
   const input: string = inp;
   const inputEmbedding = await generateEmbedding(input); // Generates embedding for passed input string
   const dataWithEmbeddings = loadJsonData<DataWithEmbeddings[]>(
-    "data_with_embeddings.json",
+    "data_with_embeddings2.json",
   );
 
   // We can use any soimilarity model, dot product or cosine similarity. Here we are using cosine similarity.
@@ -46,4 +48,4 @@ async function main(inp: string) {
   }
 }
 
-main(`animal`);
+main(`How old is Farzan?`);
